@@ -1,0 +1,293 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body and background */
+body {
+  /* min-height: 100vh; */
+  display: flex;
+  flex-direction: column;
+  background: #343f4f;
+}
+
+/* Carousel Wrapper */
+.wrapper {
+  max-width: 1100px;
+  padding: 20px 10px;
+  margin: 0 60px 35px;
+  overflow: hidden;
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.wrapper .card {
+  background: #fff;
+  display: flex;
+  height: auto;
+  flex-direction: column;
+  border-radius: 20px;
+  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+.wrapper .card:hover {
+  transform: translateY(-10px);
+}
+.card .card-image {
+  position: relative;
+}
+.card .card-image img {
+  width: 100%;
+  padding: 10px;
+  border-radius: 22px;
+  object-fit: cover;
+  aspect-ratio: 16 / 9;
+}
+.card .card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 25px 25px;
+}
+.card .card-content .card-title {
+  color: #111111;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 15px;
+}
+.card .card-content .card-text {
+  color: #747474;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+.wrapper .swiper-pagination-bullet {
+  height: 15px;
+  width: 15px;
+  opacity: 1;
+  overflow: hidden;
+  position: relative;
+  background: #5d718e;
+}
+.wrapper .swiper-pagination-bullet-active {
+  background: white;
+}
+/* Auto-play loading indicator */
+.wrapper .swiper-pagination-bullet-active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: #5d718e;
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: autoplay-loading 5s linear forwards;
+}
+.container:hover .wrapper .swiper-pagination-bullet-active::before {
+  animation-play-state: paused;
+}
+@keyframes autoplay-loading {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+.wrapper :where(.swiper-button-prev, .swiper-button-next) {
+  color: white;
+  margin-top: -35px;
+  transition: all 0.3s ease;
+}
+.wrapper :where(.swiper-button-prev, .swiper-button-next):hover {
+  color: white;
+}
+/* Responsive media query code for small screens */
+@media (max-width: 768px) {
+  .wrapper {
+    margin: 0 10px 25px;
+  }
+  .wrapper :where(.swiper-button-prev, .swiper-button-next) {
+    display: none;
+  }
+}
+
+/* Promo Section */
+.promo-code {
+  margin-top: 25px;
+  font-weight: 700;
+  font-size: 16px;
+  color: #333;
+  letter-spacing: 0.5px;
+}
+.membershipTitle {
+  margin: 50px;
+  margin-top: 10rem;
+  text-align: center;
+  font-size: 55px;
+  color: white;
+}
+.promoTitle {
+  margin: 50px;
+  margin-top: 5rem;
+  text-align: center;
+  font-size: 55px;
+  color: white;
+}
+.promo-code span {
+  background: #c50000; /* hijau cerah untuk kode */
+  color: white;
+  padding: 5px 12px;
+  border-radius: 5px;
+  margin-left: 8px;
+  font-family: monospace;
+  user-select: all; /* supaya user mudah copy */
+  cursor: pointer;
+}
+
+/* Jika mau bisa tambahkan efek hover */
+.promo-code span:hover {
+  background: #10b94b;
+}
+
+.content {
+  max-width: 1090px;
+  width: 100%;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+/* Cards */
+.content .card {
+  background: #fff;
+  width: 30%;
+  margin-bottom: 30px;
+  text-align: center;
+  padding: 15px 30px 30px 30px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+}
+
+/* Top Ribbon */
+.content .card .top {
+  height: 130px;
+  color: #fff;
+  padding: 12px 0 0 0;
+  clip-path: polygon(0 0, 100% 0, 100% 53%, 49% 100%, 0 53%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.content .card .top .title {
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0 10px;
+}
+
+/* Info text */
+.content .card .info {
+  font-size: 16px;
+  margin-top: 20px;
+  padding: 0 10px;
+  color: #333;
+}
+
+/* Details */
+.content .card .details .one {
+  margin-top: 25px;
+  font-size: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  padding: 0 10px;
+}
+
+.content .card .details .one::before {
+  position: absolute;
+  content: "";
+  width: 100%;
+  background: #ddd;
+  height: 1px;
+  left: 0;
+  top: -12px;
+  border-radius: 25px;
+}
+
+.content .card .details .one i {
+  color: #2a5b9a;
+}
+
+.content .card .details i.fa-times {
+  color: #cd3241;
+}
+
+/* Redeem buttons */
+.content .card button {
+  outline: none;
+  border: none;
+  height: 42px;
+  color: #fff;
+  margin-top: 30px;
+  border-radius: 3px;
+  font-size: 18px;
+  width: 100%;
+  display: block;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+/* Button colors by card */
+.content .one .top,
+.content .one button {
+  background: #7f8280bd;
+}
+.content .two .top,
+.content .two button {
+  background: #e6d70494;
+}
+.content .three .top,
+.content .three button {
+  background: #11c8cecf;
+}
+
+/* Button hover effect */
+.content button:hover {
+  filter: brightness(90%);
+}
+
+/* Text selection colors */
+.content .one ::selection {
+  background: #8ae9f5;
+}
+.content .two ::selection {
+  background: #f2b08c;
+}
+.content .three ::selection {
+  background: #d0f9fb;
+}
+
+.promo {
+  margin-bottom: 5rem;
+}
+
+/* Responsive cards */
+@media (max-width: 1000px) {
+  .content .card {
+    width: calc(50% - 20px);
+  }
+}
+
+@media (max-width: 715px) {
+  .content .card {
+    width: 100%;
+  }
+}

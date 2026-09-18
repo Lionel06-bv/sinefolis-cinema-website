@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sinéfolis - Feedback</title>
+    <link rel="stylesheet" href="main.css" />
+    <link rel="stylesheet" href="feedback.css" />
+    <script
+      src="https://kit.fontawesome.com/4dad1e0fea.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav>
+      <input type="checkbox" id="check" />
+      <label for="check" class="checkbtn">
+        <i class="fa-solid fa-bars"></i>
+      </label>
+      <label class="logo">Sinéfolis</label>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="showing.html">Movies</a></li>
+        <li><a href="cinema.html">Branches</a></li>
+        <li><a href="promo.html">Promo</a></li>
+        <li><a href="feedback.html" class="active">Feedback</a></li>
+      </ul>
+    </nav>
+
+    <!-- Feedback Form Section -->
+    <section class="feedback-section">
+      <h1>We value your feedback</h1>
+      <form id="feedback-form">
+        <!-- Name Input -->
+        <div class="form-group">
+          <label for="name">Your Name:</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your name"
+          />
+          <small>Error</small>
+        </div>
+
+        <!-- Email Input -->
+        <div class="form-group">
+          <label for="email">Your Email:</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+          />
+          <small>Error</small>
+        </div>
+
+        <!-- Feedback Textarea -->
+        <div class="form-group">
+          <label for="feedback">Your Feedback:</label>
+          <textarea
+            id="feedback"
+            name="feedback"
+            placeholder="Enter your feedback"
+          ></textarea>
+          <small>Error</small>
+        </div>
+
+        <!-- Rating Radio Buttons -->
+        <div class="form-group">
+          <label for="rating">Rate Us:</label>
+          <select id="rating" name="rating">
+            <option value="" disabled selected>Select a rating</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+          <small>Error</small>
+        </div>
+
+        <!-- Terms Agreement Checkbox -->
+        <div class="form-group">
+          <label>
+            <input id="checkbox" type="checkbox" name="terms" /> I agree to the
+            terms and conditions
+          </label>
+          <small>Error</small>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit">Submit Feedback</button>
+      </form>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+      <div class="footer_section">
+        <div class="copyright">
+          <h3>Copyright &copy; Sinefolis 2025</h3>
+        </div>
+        <div class="follow_us">
+          <h3>Follow us</h3>
+          <i class="fa-brands fa-instagram"></i>
+          <i class="fa-brands fa-tiktok"></i>
+          <i class="fa-brands fa-youtube"></i>
+          <i class="fa-brands fa-twitter"></i>
+        </div>
+      </div>
+    </footer>
+    <script src="Feedback.js"></script>
+  </body>
+</html>
